@@ -1,10 +1,16 @@
-schema_version: 5
+schema_version: 6
 id: linux
+
+stages:
+  package-manager: { after: [] }
+  runtime-manager: { after: [package-manager] }
 
 includes:
   - id: shell
   - id: brew
+    stage: package-manager
   - id: mise
+    stage: runtime-manager
     with:
       source-path: resources/mise/config.toml
       target-path: ~/.config/mise/config.toml
