@@ -21,11 +21,16 @@ Thumbs.db
 *.temp
 *.log
 
+# Python
+__pycache__/
+*.pyc
+.venv/
+
 # Local files
 .env
 mise.local.toml
 *.local.md
 
-# sdd-workflow agent
-.tasks
+# marvis-dev
+.marvis
 
