@@ -4,6 +4,7 @@ id: linux
 stages:
   package-manager: { after: [] }
   runtime-manager: { after: [package-manager] }
+  editor: { after: [package-manager] }
 
 includes:
   - id: shell
@@ -23,14 +24,15 @@ includes:
       gitignore-source-path: resources/git/ignore
       gitignore-target-path: ~/.config/git/ignore
       gitignore-operation: link
-  - id: neovim
-    with:
-      target-path: ~/.config/nvim
-      operation: link
-  - id: tools-git
+  - id: git-tools
     with:
       source-path: resources/git-tools/lazygit
       target-path: ~/.config/lazygit
+      operation: link
+  - id: neovim
+    stage: editor
+    with:
+      target-path: ~/.config/nvim
       operation: link
 
 resources: {}
