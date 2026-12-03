@@ -1,0 +1,51 @@
+schema_version: 7
+id: scoop-tool
+
+parameters:
+  package: string
+  effect-key: string
+
+resources:
+  package:
+    type: task
+    properties:
+      effect_key: { parameter: effect-key }
+      observe:
+        working_directory: "~/"
+        inherit_env: [APPDATA, COMSPEC, LOCALAPPDATA, PATH, PATHEXT, PROGRAMDATA, SYSTEMROOT, TEMP, TMP, USERPROFILE]
+        run:
+          script:
+            source:
+              store: dotfiles
+              path: resources/scoop/scoop-package.ps1
+            helpers: []
+            interpreter:
+              executable: powershell.exe
+              arguments: [-NoLogo, -NoProfile, -NonInteractive, -File]
+            arguments: [observe, { parameter: package }]
+      apply:
+        working_directory: "~/"
+        inherit_env: [APPDATA, COMSPEC, LOCALAPPDATA, PATH, PATHEXT, PROGRAMDATA, SYSTEMROOT, TEMP, TMP, USERPROFILE]
+        run:
+          script:
+            source:
+              store: dotfiles
+              path: resources/scoop/scoop-package.ps1
+            helpers: []
+            interpreter:
+              executable: powershell.exe
+              arguments: [-NoLogo, -NoProfile, -NonInteractive, -File]
+            arguments: [install, { parameter: package }]
+      remove:
+        working_directory: "~/"
+        inherit_env: [APPDATA, COMSPEC, LOCALAPPDATA, PATH, PATHEXT, PROGRAMDATA, SYSTEMROOT, TEMP, TMP, USERPROFILE]
+        run:
+          script:
+            source:
+              store: dotfiles
+              path: resources/scoop/scoop-package.ps1
+            helpers: []
+            interpreter:
+              executable: powershell.exe
+              arguments: [-NoLogo, -NoProfile, -NonInteractive, -File]
+            arguments: [uninstall, { parameter: package }]

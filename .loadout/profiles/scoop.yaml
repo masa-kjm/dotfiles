@@ -1,0 +1,28 @@
+schema_version: 7
+id: scoop
+
+includes:
+  - id: scoop-tool
+    as: seven-zip
+    with: { package: 7zip, effect-key: "scoop:7zip" }
+  - id: scoop-tool
+    as: fd
+    with: { package: fd, effect-key: "scoop:fd" }
+  - id: scoop-tool
+    as: fzf
+    with: { package: fzf, effect-key: "scoop:fzf" }
+  - id: scoop-tool
+    as: gcc
+    with: { package: gcc, effect-key: "scoop:gcc" }
+  - id: scoop-tool
+    as: ghq
+    with: { package: ghq, effect-key: "scoop:ghq" }
+  - id: scoop-tool
+    as: ripgrep
+    with: { package: ripgrep, effect-key: "scoop:ripgrep" }
+
+resource_dependencies:
+  - before: seven-zip/package
+    after: gcc/package
+
+resources: {}

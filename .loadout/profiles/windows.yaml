@@ -7,8 +7,8 @@ stages:
 
 includes:
   - id: powershell
-  # - id: scoop
-  #   stage: package-manager
+  - id: scoop
+    stage: package-manager
   - id: mise
     stage: runtime-manager
     with:
@@ -27,7 +27,7 @@ includes:
     with:
       target-path: ~/AppData/Local/nvim
       operation: link
-  - id: tools-git
+  - id: git-tools
     with:
       source-path: resources/git-tools/lazygit
       target-path: ~/.config/lazygit
