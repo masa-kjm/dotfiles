@@ -1,0 +1,51 @@
+schema_version: 7
+id: brew-tool
+
+parameters:
+  formula: string
+  effect-key: string
+
+resources:
+  package:
+    type: task
+    properties:
+      effect_key: { parameter: effect-key }
+      observe:
+        working_directory: "~/"
+        inherit_env: [HOME, PATH]
+        run:
+          script:
+            source:
+              store: dotfiles
+              path: resources/brew/observe-brew-formula.sh
+            helpers: []
+            interpreter:
+              executable: /bin/sh
+              arguments: []
+            arguments: [{ parameter: formula }]
+      apply:
+        working_directory: "~/"
+        inherit_env: [HOME, PATH]
+        run:
+          process:
+            executable: /usr/bin/env
+            arguments:
+              - HOMEBREW_NO_INSTALL_CLEANUP=1
+              - brew
+              - install
+              - --formula
+              - --
+              - { parameter: formula }
+      remove:
+        working_directory: "~/"
+        inherit_env: [HOME, PATH]
+        run:
+          process:
+            executable: /usr/bin/env
+            arguments:
+              - HOMEBREW_NO_AUTOREMOVE=1
+              - brew
+              - uninstall
+              - --formula
+              - --
+              - { parameter: formula }

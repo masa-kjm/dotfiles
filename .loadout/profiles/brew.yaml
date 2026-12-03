@@ -1,6 +1,23 @@
 schema_version: 7
 id: brew
 
+includes:
+  - id: brew-tool
+    as: fd
+    with: { formula: fd, effect-key: "homebrew:fd" }
+  - id: brew-tool
+    as: ripgrep
+    with: { formula: ripgrep, effect-key: "homebrew:ripgrep" }
+  - id: brew-tool
+    as: fzf
+    with: { formula: fzf, effect-key: "homebrew:fzf" }
+  - id: brew-tool
+    as: ghq
+    with: { formula: ghq, effect-key: "homebrew:ghq" }
+  - id: brew-tool
+    as: unzip
+    with: { formula: unzip, effect-key: "homebrew:unzip" }
+
 resources:
   tools:
     type: file
