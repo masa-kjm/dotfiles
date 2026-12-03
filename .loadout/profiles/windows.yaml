@@ -6,7 +6,7 @@ stages:
   runtime-manager: { after: [package-manager] }
 
 includes:
-  # - id: powershell
+  - id: powershell
   # - id: scoop
   #   stage: package-manager
   - id: mise

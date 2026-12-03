@@ -1,0 +1,13 @@
+schema_version: 7
+id: powershell
+
+resources:
+  bashrc:
+    type: file
+    properties:
+      kind: file
+      source:
+        store: dotfiles
+        path: resources/powershell/WindowsPowerShell/Microsoft.PowerShell_profile.ps1
+      target: ~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1
+      operation: link

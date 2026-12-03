@@ -2,6 +2,8 @@ function agcd { codex resume }
 function agcp { copilot --resume }
 function agcs { cursor --resume }
 Set-Alias ldo loadout
+function ldop { loadout plan }
+function ldoa { loadout apply }
 Set-Alias lg lazygit
 Set-Alias g git
 Set-Alias sb shelfbox
