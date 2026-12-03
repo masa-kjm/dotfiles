@@ -1,32 +1,32 @@
 schema_version: 7
 id: windows
 
-# stages:
-#   package-manager: { after: [] }
-#   runtime-manager: { after: [package-manager] }
+stages:
+  package-manager: { after: [] }
+  runtime-manager: { after: [package-manager] }
 
 includes:
-  # - id: shell
-  # - id: brew
+  # - id: powershell
+  # - id: scoop
   #   stage: package-manager
-  # - id: mise
-  #   stage: runtime-manager
-  #   with:
-  #     source-path: resources/mise/config.toml
-  #     target-path: ~/.config/mise/config.toml
-  #     operation: link
-  # - id: git
-  #   with:
-  #     gitconfig-source-path: resources/git/gitconfig.linux
-  #     gitconfig-target-path: ~/.gitconfig
-  #     gitconfig-operation: link
-  #     gitignore-source-path: resources/git/ignore
-  #     gitignore-target-path: ~/.config/git/ignore
-  #     gitignore-operation: link
-  # - id: neovim
-  #   with:
-  #     target-path: ~/.config/nvim
-  #     operation: link
+  - id: mise
+    stage: runtime-manager
+    with:
+      source-path: resources/mise/config.toml
+      target-path: ~/.config/mise/config.toml
+      operation: link
+  - id: git
+    with:
+      gitconfig-source-path: resources/git/gitconfig.windows
+      gitconfig-target-path: ~/.gitconfig
+      gitconfig-operation: link
+      gitignore-source-path: resources/git/ignore
+      gitignore-target-path: ~/.config/git/ignore
+      gitignore-operation: link
+  - id: neovim
+    with:
+      target-path: ~/AppData/Local/nvim
+      operation: link
   - id: tools-git
     with:
       source-path: resources/git-tools/lazygit
