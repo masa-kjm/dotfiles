@@ -1,22 +1,17 @@
 schema_version: 7
 id: powershell
 
+parameters:
+  target-path: string
+  operation: string
+
 resources:
-  pwsh5:
+  profile:
     type: file
     properties:
       kind: file
       source:
         store: dotfiles
         path: resources/powershell/WindowsPowerShell/Microsoft.PowerShell_profile.ps1
-      target: ~/Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
-      operation: link
-  pwsh7:
-    type: file
-    properties:
-      kind: file
-      source:
-        store: dotfiles
-        path: resources/powershell/WindowsPowerShell/Microsoft.PowerShell_profile.ps1
-      target: ~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1
-      operation: link
+      target: { parameter: target-path }
+      operation: { parameter: operation }

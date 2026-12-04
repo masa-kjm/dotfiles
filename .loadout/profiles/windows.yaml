@@ -7,6 +7,15 @@ stages:
 
 includes:
   - id: powershell
+    as: pwsh5
+    with:
+      target-path: ~/Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
+      operation: link
+  - id: powershell
+    as: pwsh7
+    with:
+      target-path: ~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1
+      operation: link
   - id: scoop
     stage: package-manager
   - id: mise
