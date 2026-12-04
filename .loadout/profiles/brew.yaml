@@ -12,11 +12,47 @@ includes:
     as: fzf
     with: { formula: fzf, effect-key: "homebrew:fzf" }
   - id: brew-tool
+    as: jq
+    with: { formula: jq, effect-key: "homebrew:jq" }
+  - id: brew-tool
+    as: yq
+    with: { formula: yq, effect-key: "homebrew:yq" }
+  - id: brew-tool
+    as: mise
+    with: { formula: mise, effect-key: "homebrew:mise" }
+  - id: brew-tool
+    as: neovim
+    with: { formula: neovim, effect-key: "homebrew:neovim" }
+  - id: brew-tool
+    as: tmux
+    with: { formula: tmux, effect-key: "homebrew:tmux" }
+  - id: brew-tool
+    as: zsh
+    with: { formula: zsh, effect-key: "homebrew:zsh" }
+  - id: brew-tool
+    as: gh
+    with: { formula: gh, effect-key: "homebrew:gh" }
+  - id: brew-tool
+    as: git-delta
+    with: { formula: git-delta, effect-key: "homebrew:git-delta" }
+  - id: brew-tool
     as: ghq
     with: { formula: ghq, effect-key: "homebrew:ghq" }
   - id: brew-tool
     as: unzip
     with: { formula: unzip, effect-key: "homebrew:unzip" }
+  - id: brew-tool
+    as: lazygit
+    with: { formula: lazygit, effect-key: "homebrew:lazygit" }
+  - id: brew-tool
+    as: shfmt
+    with: { formula: shfmt, effect-key: "homebrew:shfmt" }
+  - id: brew-tool
+    as: shellcheck
+    with: { formula: shellcheck, effect-key: "homebrew:shellcheck" }
+  - id: brew-tool
+    as: luacheck
+    with: { formula: luacheck, effect-key: "homebrew:luacheck" }
 
 resources:
   tools:
