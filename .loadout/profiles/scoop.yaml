@@ -32,6 +32,9 @@ includes:
   - id: scoop-tool
     as: neovim
     with: { package: neovim, effect-key: "scoop:neovim" }
+  - id: scoop-tool
+    as: tree-sitter
+    with: { package: tree-sitter, effect-key: "scoop:tree-sitter" }
 
 resource_dependencies:
   - before: seven-zip/package
