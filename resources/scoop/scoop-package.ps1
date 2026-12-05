@@ -24,16 +24,24 @@ try {
         exit $LASTEXITCODE
     }
 
-    $export = & $scoop.Source export
-    if ($LASTEXITCODE -ne 0) {
-        throw "Scoop export failed with exit code $LASTEXITCODE."
+    $query = '^' + [regex]::Escape($Package) + '$'
+    $results = @(& $scoop.Source list $query 6>&1)
+    # Scoop list exits 1 when the entire inventory is empty.
+    if ($LASTEXITCODE -eq 1 -and $results.Count -eq 1 -and
+        $results[0] -is [System.Management.Automation.InformationRecord] -and
+        $results[0].ToString() -eq "WARN  There aren't any apps installed.") {
+        exit 1
     }
-    $inventory = ($export -join "`n") | ConvertFrom-Json
-    if ($inventory.apps -isnot [array]) {
-        throw 'Scoop export did not return an app inventory.'
+    if ($LASTEXITCODE -ne 0) {
+        throw "Scoop list failed with exit code $LASTEXITCODE."
     }
 
-    $installed = @($inventory.apps | Where-Object { $_.Name -eq $Package })
+    $installed = @($results | Where-Object { $_ -isnot [System.Management.Automation.InformationRecord] })
+    foreach ($app in $installed) {
+        if ($app.Name -ne $Package -or -not $app.PSObject.Properties['Info']) {
+            throw "Scoop list returned an unexpected result for '$Package'."
+        }
+    }
     if ($installed.Count -eq 0) {
         exit 1
     }
