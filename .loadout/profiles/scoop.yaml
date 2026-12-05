@@ -20,6 +20,18 @@ includes:
   - id: scoop-tool
     as: ripgrep
     with: { package: ripgrep, effect-key: "scoop:ripgrep" }
+  - id: scoop-tool
+    as: delta
+    with: { package: delta, effect-key: "scoop:delta" }
+  - id: scoop-tool
+    as: gh
+    with: { package: gh, effect-key: "scoop:gh" }
+  - id: scoop-tool
+    as: mise
+    with: { package: mise, effect-key: "scoop:mise" }
+  - id: scoop-tool
+    as: neovim
+    with: { package: neovim, effect-key: "scoop:neovim" }
 
 resource_dependencies:
   - before: seven-zip/package

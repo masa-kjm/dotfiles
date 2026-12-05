@@ -15,20 +15,6 @@
     ],
     "apps": [
         {
-            "Name": "delta",
-            "Source": "main",
-            "Info": "",
-            "Updated": "2025-04-08T22:40:16.3396229+09:00",
-            "Version": "0.18.2"
-        },
-        {
-            "Name": "gh",
-            "Source": "main",
-            "Info": "",
-            "Updated": "2025-04-08T22:38:37.6290812+09:00",
-            "Version": "2.69.0"
-        },
-        {
             "Name": "git",
             "Source": "main",
             "Info": "",
@@ -48,20 +34,6 @@
             "Info": "",
             "Updated": "2025-04-06T17:40:03.5036639+09:00",
             "Version": "0.48.0"
-        },
-        {
-            "Name": "mise",
-            "Source": "main",
-            "Info": "",
-            "Updated": "2025-05-16T00:31:29+09:00",
-            "Version": "2025.5.16"
-        },
-        {
-            "Name": "neovim",
-            "Source": "main",
-            "Info": "",
-            "Updated": "2025-04-08T07:19:47.5468669+09:00",
-            "Version": "0.11.0"
         }
     ]
 }
