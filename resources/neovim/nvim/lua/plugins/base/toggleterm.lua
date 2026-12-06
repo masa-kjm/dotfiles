@@ -85,6 +85,8 @@ end
 vim.api.nvim_create_autocmd('TermOpen', {
   pattern = 'term://*toggleterm#*',
   callback = function(args)
+    vim.keymap.set('t', '<M-n>', '<cmd>TermNew<CR><cmd>startinsert<CR>',
+      { buffer = args.buf, desc = 'New terminal' })
     vim.keymap.set('t', '<M-h>', function() cycle_terminal(-1) end,
       { buffer = args.buf, desc = 'Previous terminal' })
     vim.keymap.set('t', '<M-l>', function() cycle_terminal(1) end,
