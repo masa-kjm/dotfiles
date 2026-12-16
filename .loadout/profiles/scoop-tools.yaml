@@ -16,7 +16,7 @@ resources:
               path: resources/scoop/scoop-packages.ps1
             helpers:
               - store: dotfiles
-                path: features/scoop/files/scoop-packages.json
+                path: resources/scoop/scoop-packages.json
             interpreter:
               executable: powershell.exe
               arguments: [-NoLogo, -NoProfile, -NonInteractive, -File]
@@ -31,7 +31,7 @@ resources:
               path: resources/scoop/scoop-packages.ps1
             helpers:
               - store: dotfiles
-                path: features/scoop/files/scoop-packages.json
+                path: resources/scoop/scoop-packages.json
             interpreter:
               executable: powershell.exe
               arguments: [-NoLogo, -NoProfile, -NonInteractive, -File]
@@ -46,7 +46,7 @@ resources:
               path: resources/scoop/scoop-packages.ps1
             helpers:
               - store: dotfiles
-                path: features/scoop/files/scoop-packages.json
+                path: resources/scoop/scoop-packages.json
             interpreter:
               executable: powershell.exe
               arguments: [-NoLogo, -NoProfile, -NonInteractive, -File]
