@@ -176,7 +176,7 @@ __repo() {
 
 alias agcd='codex resume'
 alias agcp='copilot --resume'
-alias agcs='cursor --resume'
+alias agcs='agent ls'
 alias cdf="__cd_fzf"
 alias cdr="__cd_git_root"
 alias dc="docker compose"
